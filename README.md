@@ -115,7 +115,7 @@ Test every button, search feature, category, navigation link, and external AI UR
 4. Individual AI details pages
 5. AI Assistant chatbox
 6. AI comparison system
-7. Favorites and user accounts
+7. Favorites & User Accounts
 8. Admin dashboard
 9. Database and backend integration
 10. Testing, optimization and bug fixing
