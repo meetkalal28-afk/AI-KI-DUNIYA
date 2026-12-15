@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    selection: bg-purple-500/30 text-white;
+  }
+  body {
+    @apply bg-obsidian-950 text-white antialiased selection:bg-purple-500/30;
+    background-color: #050506;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .luxury-card {
+    @apply relative bg-white/5 border border-white/10 rounded-3xl p-8 transition-all duration-500 ease-luxury hover:border-purple-500/50 hover:shadow-hover;
+  }
+  .luxury-btn {
+    @apply inline-flex items-center justify-center px-8 py-4 rounded-2xl font-semibold transition-all duration-300 ease-luxury whitespace-nowrap text-base;
+  }
+  .btn-primary {
+    @apply luxury-btn bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:shadow-luxury-glow hover:scale-[1.02] active:scale-95 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-outline {
+    @apply luxury-btn border border-white/20 text-white hover:bg-white/10 hover:scale-[1.02] active:scale-95 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-ghost {
+    @apply luxury-btn text-white/70 hover:text-white hover:bg-white/5 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .glass-panel {
+    @apply bg-white/5 backdrop-blur-2xl border border-white/10 rounded-3xl shadow-card;
+  }
+  .section-title {
+    @apply text-4xl md:text-6xl lg:text-7xl font-display font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white via-purple-400 to-blue-400;
+  }
+  .section-subtitle {
+    @apply text-lg md:text-xl text-white/60 max-w-3xl mb-12 leading-relaxed;
+  }
+  .nav-link {
+    @apply text-white/70 hover:text-white transition-colors duration-200 px-4 py-3 rounded-xl;
+  }
+  .nav-link.active {
+    @apply text-white bg-white/10 shadow-lg shadow-purple-500/20;
+  }
+  .badge {
+    @apply inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-tighter;
+  }
+  .badge-free {
+    @apply badge bg-emerald-500/20 border border-emerald-500/30 text-emerald-400;
+  }
+  .badge-paid {
+    @apply badge bg-gold-500/20 border border-gold-500/30 text-gold-400;
+  }
+  .badge-freemium {
+    @apply badge bg-purple-600/20 border border-purple-500/30 text-purple-400;
+  }
+  .badge-sponsored {
+    @apply badge bg-violet-500/20 border border-violet-500/30 text-violet-400;
+  }
+  .search-input {
+    @apply w-full px-6 py-5 pl-16 pr-12 bg-white/5 border border-white/10 rounded-3xl text-white placeholder-white/30 focus:ring-2 focus:ring-purple-500/50 focus:border-transparent outline-none text-lg transition-all;
+  }
+  .skeleton {
+    @apply animate-pulse rounded-xl bg-white/5;
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050506;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a1a1b;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2a2a2b;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
